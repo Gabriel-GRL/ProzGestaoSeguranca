@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Declara que o documento usa HTML5 -->
+<html lang="pt-BR"> <!-- Idioma da página: português do Brasil (ajuda leitores de tela e tradutores) -->
+<head>
+<meta charset="UTF-8"> <!-- Codificação de caracteres, necessária para acentos -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Faz a página se ajustar à largura do celular -->
+<title>Proz Gestão e Segurança</title> <!-- Título exibido na aba do navegador -->
+<!-- Carrega a fonte IBM Plex Sans (pesos 400 e 600) do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<!-- Importa o arquivo de estilos da página -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Cabeçalho da página com título e subtítulo -->
+<header><h1>Proz Gestão e Segurança</h1><p>Segurança da informação e continuidade das operações</p></header>
+
+<!-- Conteúdo principal: dividido em duas colunas (formulário à esquerda, lista à direita) -->
+<main>
+  <!-- Formulário de cadastro de riscos; o envio é tratado em script.js -->
+  <form id="form">
+    <h2 id="tituloForm">Novo risco</h2> <!-- Título do formulário -->
+
+    <!-- Cada <label> envolve o seu campo, então clicar no texto foca o campo -->
+    <label>Nome do risco <input id="nome" required></label> <!-- "required": o navegador exige preenchimento -->
+    <label>Descrição <textarea id="descricao" required></textarea></label>
+    <label>Ativo afetado <input id="ativo" required></label> <!-- Ativo = o que pode ser prejudicado (servidor, base de dados...) -->
+
+    <!-- Probabilidade e Impacto lado a lado; as opções dos <select> são criadas pelo script.js -->
+    <div class="dupla">
+      <label>Probabilidade <select id="probabilidade" required></select></label>
+      <label>Impacto <select id="impacto" required></select></label>
+    </div>
+
+    <!-- Mostra a pontuação e a classificação calculadas; aria-live faz leitores de tela anunciarem as mudanças -->
+    <output id="resultado" aria-live="polite"></output>
+
+    <label>Medidas preventivas <textarea id="medidas" required></textarea></label>
+    <label>Plano de contingência <textarea id="plano" required></textarea></label>
+
+    <div class="botoes">
+      <button id="salvar">Cadastrar risco</button> <!-- Sem type, é botão de envio (submit) do formulário -->
+      <button type="reset" class="secundario">Limpar campos</button> <!-- Limpa todos os campos do formulário -->
+    </div>
+  </form>
+
+  <!-- Seção com a lista de riscos já cadastrados -->
+  <section>
+    <h2>Riscos cadastrados</h2>
+
+    <!-- Legenda das faixas de pontuação (soma de probabilidade + impacto) e suas cores -->
+    <div class="legenda" aria-label="Níveis de risco">
+      <span class="selo nulo">Nulo: 0</span>
+      <span class="selo baixo">Baixo: 1 a 2</span>
+      <span class="selo moderado">Moderado: 3 a 4</span>
+      <span class="selo alto">Alto: 5 a 6</span>
+      <span class="selo critico">Crítico: 7 a 8</span>
+    </div>
+
+    <div class="botoes">
+      <!-- type="button" evita que ele envie o formulário; adiciona riscos de exemplo -->
+      <button type="button" class="secundario" id="exemplos">Carregar exemplos</button>
+    </div>
+
+    <!-- Container onde o script.js desenha os cartões dos riscos -->
+    <div id="lista"></div>
+  </section>
+</main>
+
+<!-- Carrega o JavaScript no final do body, depois que todos os elementos acima já existem -->
+<script src="script.js"></script>
+</body>
+</html>
